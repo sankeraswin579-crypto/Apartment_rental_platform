@@ -1,26 +1,27 @@
-# 🏠 Apartment Rental Management Platform
+# 🏠 RentSpace – AI-Powered Apartment Rental Management Platform
 
-A full-stack apartment rental management application that connects tenants with landlords. Tenants can discover rental properties, search listings, and submit rental requests. Landlords can publish properties and manage incoming requests.
+A full-stack AI-assisted apartment rental management platform that connects tenants with landlords. Tenants can discover rental properties, search listings, receive property recommendations and submit rental requests. Landlords can publish properties, manage listings, handle rental requests and generate professional property descriptions using Google Gemini AI.
 
-Built using **React, TypeScript, Python, FastAPI, and MongoDB Atlas**, with AI-assisted property descriptions and a property recommendation system.
+Built with **React.js, TypeScript, Python, FastAPI, MongoDB Atlas and Google Gemini API**.
 
 ---
 
 ## 1. Project Overview
 
-The Apartment Rental Management Platform provides a centralized digital solution for managing apartment rentals.
+RentSpace provides a centralized digital platform for apartment rental discovery and management.
 
 ### Main Objectives
 
 - Secure user registration and login.
 - Separate Tenant and Landlord roles.
 - Browse available rental properties.
-- Search properties by city, area, or title.
+- Search properties by city, area and title.
 - Filter properties by maximum monthly rent.
 - Allow landlords to manage their own properties.
 - Allow tenants to submit rental requests.
-- Generate AI-assisted property descriptions.
-- Recommend relevant properties to tenants.
+- Generate AI-powered property descriptions.
+- Recommend relevant rental properties.
+- Provide a responsive and user-friendly interface.
 
 ---
 
@@ -30,15 +31,18 @@ The Apartment Rental Management Platform provides a centralized digital solution
 |---|---|---|
 | Frontend | React.js | User interface |
 | Language | TypeScript | Type safety |
-| Styling | Tailwind CSS | Responsive UI design |
+| Styling | Tailwind CSS | Responsive UI |
 | Build Tool | Vite | Frontend development |
 | Backend | Python | Application logic |
 | API Framework | FastAPI | REST API development |
 | Database | MongoDB Atlas | Cloud database |
 | Database Driver | Motor | Asynchronous MongoDB access |
-| Authentication | JWT | Secure authentication |
-| Password Security | bcrypt / passlib | Password hashing |
+| Authentication | JWT | Token-based authentication |
+| Password Security | Bcrypt | Password hashing |
+| AI Integration | Google Gemini API | AI property descriptions |
+| AI SDK | Google Gen AI SDK | Gemini API communication |
 | API Server | Uvicorn | Runs FastAPI |
+| API Communication | Axios | Frontend-backend integration |
 
 ---
 
@@ -46,9 +50,6 @@ The Apartment Rental Management Platform provides a centralized digital solution
 
 ### Tenant
 
-A tenant is someone looking for a rental property.
-
-Features:
 - Register and log in.
 - Browse available apartments.
 - Search and filter properties.
@@ -58,17 +59,13 @@ Features:
 
 ### Landlord
 
-A landlord is someone who owns or manages rental properties.
-
-Features:
 - Register and log in.
-- Add rental properties.
-- Edit property information.
-- Delete their own listings.
-- View tenant rental requests.
-- Manage their properties.
-
-**Security requirement:** Landlords should only be able to manage their own properties and access requests associated with those properties.
+- Create property listings.
+- Manage their own properties.
+- Publish rental properties.
+- View incoming tenant requests.
+- Accept or reject rental requests.
+- Generate AI-powered property descriptions.
 
 ---
 
@@ -89,73 +86,63 @@ apartment-rental-platform/
 │   │   └── seed.py
 │   │
 │   ├── requirements.txt
-│   ├── .env.example
-│   └── .env
+│   └── .env.example
 │
 ├── frontend/
 │   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   └── main.tsx
-│   │
 │   ├── package.json
-│   ├── .env.example
-│   └── .env
+│   ├── package-lock.json
+│   └── .env.example
 │
-└── README.md
+├── docs/
+├── README.md
+└── .gitignore
 ```
-
-*Note: This is a high-level structure. Refer to the actual project folders for the complete file structure.*
 
 ---
 
-## 5. Requirements
+## 5. Backend Setup
 
-Install the following software:
+### Requirements
 
 - Python 3.11 or later.
 - Node.js 20 or later.
 - npm.
-- MongoDB Atlas account or local MongoDB.
+- MongoDB Atlas account.
+- Google Gemini API key.
 - Visual Studio Code (recommended).
 
----
-
-## 6. Backend Installation
-
-Open PowerShell:
+### Step 1: Navigate to backend
 
 ```powershell
 cd backend
 ```
 
-### Step 1: Create a virtual environment
+### Step 2: Create virtual environment
 
 ```powershell
 python -m venv .venv
 ```
 
-### Step 2: Activate the environment
+### Step 3: Activate environment
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### Step 3: Install dependencies
+### Step 4: Install dependencies
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-### Step 4: Configure environment variables
+### Step 5: Configure environment variables
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure your `.env` file:
+Configure the backend `.env` file:
 
 ```env
 MONGODB_URL=your_mongodb_atlas_connection_string
@@ -163,90 +150,226 @@ DATABASE_NAME=apartment_rental
 JWT_SECRET=your_secure_random_secret
 JWT_EXPIRE_MINUTES=60
 FRONTEND_ORIGIN=http://localhost:5173
+
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=your_configured_gemini_model
 ```
 
-Replace the example values with your actual configuration.
+Replace the example values with your actual credentials and configuration.
 
-**Security:** Never upload `.env` files, database passwords, or JWT secrets to GitHub.
+**Security:** Never commit `.env` files, API keys, database passwords or JWT secrets to GitHub.
 
-### Step 5: Seed demo data
+### Step 6: Seed demo data
 
 ```powershell
 python -m app.seed
 ```
 
-This inserts sample users and properties into the database.
-
-### Step 6: Start the backend server
+### Step 7: Start backend server
 
 ```powershell
 python -m uvicorn app.main:app --reload
 ```
 
-Backend address:
+Backend:
 
 http://127.0.0.1:8000
 
+API documentation:
+
+http://127.0.0.1:8000/docs
+
 ---
 
-## 7. Frontend Installation
+## 6. Frontend Setup
 
-Open a second PowerShell terminal:
+Open another PowerShell terminal.
+
+### Step 1: Navigate to frontend
 
 ```powershell
 cd frontend
 ```
 
-### Step 1: Install dependencies
+### Step 2: Install dependencies
 
 ```powershell
 npm install
 ```
 
-### Step 2: Configure frontend environment
+### Step 3: Configure environment
 
-```powershell
-Copy-Item .env.example .env
-```
+Create `.env` using `.env.example`.
 
-Ensure the API base URL points to your backend:
+Example:
 
 ```env
 VITE_API_URL=http://localhost:8000
 ```
 
-Use the exact environment variable name expected by the frontend code.
-
-### Step 3: Start the frontend
+### Step 4: Start frontend
 
 ```powershell
 npm run dev
 ```
 
-Frontend address:
+Frontend:
 
 http://localhost:5173
 
 ---
 
-## 8. Demo Login Credentials
+## 7. Authentication and Security
 
-The seed script provides demo accounts:
+RentSpace implements authentication and access control for tenants and landlords.
 
-| Role | Email | Password |
-|---|---|---|
-| Landlord | landlord@example.com | Landlord123! |
-| Tenant | tenant@example.com | Tenant123! |
+Security features include:
 
-Use these accounts for local testing after successfully running the seed script.
+- User registration and login.
+- JWT-based authentication.
+- Bcrypt password hashing.
+- Role-based authorization.
+- Protected API endpoints.
+- Landlord property ownership restrictions.
+- Environment-based secret management.
 
-Do not use demo passwords in a production deployment.
+Landlords should only be able to manage their own properties and associated rental requests.
 
 ---
 
-## 9. API Documentation
+## 8. AI Integration – Google Gemini
 
-FastAPI automatically generates interactive API documentation.
+RentSpace integrates Google Gemini AI to generate professional property descriptions.
+
+### AI Property Description Generator
+
+The AI feature helps landlords create attractive property descriptions using property information such as:
+
+- Property title.
+- Location.
+- Number of bedrooms.
+- Monthly rent.
+- Property details.
+
+### AI Processing Workflow
+
+```text
+Landlord
+   |
+   v
+React Frontend
+   |
+   v
+FastAPI AI Endpoint
+   |
+   v
+Google Gemini API
+   |
+   v
+AI-Generated Description
+   |
+   v
+Frontend Display
+   |
+   v
+Landlord Reviews Description
+```
+
+### AI Reliability
+
+The integration includes:
+
+- Gemini API communication.
+- Asynchronous request handling.
+- Retry handling for temporary service errors.
+- Timeout management.
+- Logging and exception handling.
+- Template-based fallback description generation.
+
+The fallback mechanism helps the application continue generating descriptions when the external AI service is temporarily unavailable.
+
+**Note:** Gemini-generated descriptions should be reviewed by the landlord before publication.
+
+---
+
+## 9. Property Recommendation Engine
+
+RentSpace includes a property recommendation feature to help tenants discover relevant rental properties.
+
+The current recommendation baseline uses available property information and popularity signals.
+
+Recommendation improvements could incorporate:
+
+- Tenant rental budget.
+- Preferred location.
+- Bedroom requirements.
+- Property popularity.
+- Tenant preferences.
+- Personalized ranking.
+
+The current implementation is a baseline recommendation approach, not a trained machine-learning recommendation model.
+
+---
+
+## 10. Rental Management Workflow
+
+### Tenant Workflow
+
+1. Register or log in.
+2. Browse available properties.
+3. Search by location or property title.
+4. Filter by maximum monthly rent.
+5. View property information.
+6. Submit a rental request.
+7. Explore recommended properties.
+
+### Landlord Workflow
+
+1. Register or log in.
+2. Access the landlord dashboard.
+3. Create a property listing.
+4. Generate an AI-assisted description.
+5. Publish the property.
+6. View incoming rental requests.
+7. Accept or reject rental requests.
+
+---
+
+## 11. Database Design
+
+MongoDB Atlas stores the application's information.
+
+### Users Collection
+
+- User ID.
+- Name.
+- Email.
+- Hashed password.
+- User role.
+
+### Properties Collection
+
+- Property ID.
+- Property title.
+- Description.
+- Location.
+- Monthly rent.
+- Bedrooms.
+- Owner ID.
+
+### Rental Requests Collection
+
+- Request ID.
+- Property ID.
+- Tenant ID.
+- Request status.
+- Creation date.
+
+---
+
+## 12. API Documentation
+
+FastAPI provides interactive API documentation.
 
 **Swagger UI:**
 
@@ -260,157 +383,41 @@ http://127.0.0.1:8000/redoc
 
 http://127.0.0.1:8000/health
 
-### Main API Operations
+The application includes API operations for:
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/properties` | Retrieve property listings |
-| POST | `/api/properties` | Create a property |
-| POST | `/api/auth/register` | Register a user |
-| POST | `/api/auth/login` | Authenticate a user |
+- Authentication.
+- Property management.
+- Property search.
+- Rental request management.
+- AI description generation.
+- Property recommendations.
 
-Additional endpoints handle property management, rental requests, AI descriptions, and recommendations. Check Swagger UI for the exact implemented routes.
-
----
-
-## 10. Database Design
-
-MongoDB stores application information in collections.
-
-### Users Collection
-
-Stores:
-- User ID.
-- Name.
-- Email.
-- Hashed password.
-- User role.
-
-### Properties Collection
-
-Stores:
-- Property ID.
-- Property title.
-- Description.
-- Location.
-- Monthly rent.
-- Bedrooms.
-- Owner ID.
-
-### Rental Requests Collection
-
-Stores:
-- Request ID.
-- Property ID.
-- Tenant ID.
-- Request status.
-- Creation date.
+Refer to Swagger UI for the exact implemented routes and request schemas.
 
 ---
 
-## 11. AI-Powered Features
+## 13. Testing and Validation
 
-### AI Property Description Generator
+The following functionality has been exercised during development:
 
-Helps landlords generate readable and professional property descriptions using property information.
+| Component | Observed Status |
+|---|---|
+| MongoDB Atlas connection | Working |
+| Database seeding | Successful |
+| FastAPI backend | Running |
+| React frontend | Running |
+| Property listings | Working |
+| Property recommendations | Working |
+| Gemini description generation | Successful |
+| Rental request submission | Successful |
+| AI fallback handling | Implemented |
+| GitHub repository connection | Successful |
 
-The starter implementation uses a template-based fallback unless an external AI provider is configured.
+A rental request submission returned HTTP `201 Created`.
 
-### Property Recommendation Engine
+Gemini integration also successfully generated a property description and returned the source as `gemini`.
 
-Helps tenants discover relevant properties.
-
-The current baseline uses available property content and popularity signals.
-
-A more advanced version could incorporate:
-- Tenant preferences.
-- Rental budget.
-- Location preferences.
-- Bedroom requirements.
-- Property popularity.
-- Recommendation ranking.
-
----
-
-## 12. Application Architecture
-
-```text
-                 TENANT / LANDLORD
-                         |
-                         v
-                  REACT FRONTEND
-                 TypeScript + Vite
-                         |
-                         v
-                    REST APIs
-                         |
-                         v
-                  FASTAPI BACKEND
-                         |
-            +------------+------------+
-            |            |            |
-            v            v            v
-       AUTHENTICATION  SERVICES   VALIDATION
-            |            |            |
-            +------------+------------+
-                         |
-                         v
-                   MONGODB ATLAS
-                         |
-                         v
-                    API RESPONSE
-                         |
-                         v
-                  REACT FRONTEND
-                         |
-                         v
-                  USER INTERFACE
-```
-
----
-
-## 13. Testing Checklist
-
-Before submitting the project, verify the following:
-
-### Authentication
-- [ ] Tenant registration.
-- [ ] Landlord registration.
-- [ ] Login functionality.
-- [ ] Password hashing.
-- [ ] JWT authentication.
-- [ ] Role-based access control.
-
-### Property Management
-- [ ] Display available properties.
-- [ ] Create property listings.
-- [ ] Update property details.
-- [ ] Delete property listings.
-- [ ] Verify property ownership.
-
-### Tenant Workflow
-- [ ] Search properties.
-- [ ] Filter by monthly rent.
-- [ ] View property details.
-- [ ] Submit rental requests.
-
-### Landlord Workflow
-- [ ] View owned properties.
-- [ ] View rental requests.
-- [ ] Manage property listings.
-
-### AI Features
-- [ ] Generate property descriptions.
-- [ ] Verify fallback behavior.
-- [ ] Test property recommendations.
-
-### UI and Performance
-- [ ] Responsive desktop layout.
-- [ ] Responsive mobile layout.
-- [ ] Test at 375px screen width.
-- [ ] Handle API errors.
-- [ ] Display loading states.
-- [ ] Validate form inputs.
+Additional regression testing should cover registration, authentication, landlord authorization, property editing and deletion, rental request acceptance/rejection, responsive layouts and API error handling.
 
 ---
 
@@ -418,59 +425,56 @@ Before submitting the project, verify the following:
 
 Potential improvements include:
 
-- Integration with an external generative AI provider.
-- More personalized recommendation algorithms.
-- Property image uploads.
+- Personalized machine-learning recommendations.
 - Tenant-landlord messaging.
-- Rental payment integration.
-- Email notifications.
-- Advanced property filters.
-- Analytics dashboard for landlords.
-- Cloud deployment.
+- Property image uploads.
+- Online rental payment integration.
+- Email and notification services.
+- Advanced analytics dashboard.
+- More detailed property search filters.
 - Automated backend and frontend testing.
+- Cloud deployment and monitoring.
+- Property performance analytics.
 
 ---
 
-## 15. Current Development Status
+## 15. Project Summary
 
-The following development milestones have been reached:
+RentSpace demonstrates the integration of modern full-stack development technologies with generative AI.
 
-| Component | Status |
-|---|---|
-| Python dependencies | Installed |
-| MongoDB Atlas connection | Working |
-| Database seeding | Successful |
-| FastAPI server | Running |
-| React frontend | Running |
-| Property listings API | Responding |
-| Frontend display | Working |
+The project combines:
 
-Authentication, rental workflows, authorization, and AI features still require individual functional testing before final submission.
-
----
-
-## 16. Project Summary
-
-The Apartment Rental Management Platform is a full-stack web application that simplifies the rental property discovery and management process.
-
-It demonstrates practical implementation of:
-
-- Frontend development.
-- Backend API development.
-- Python programming.
-- React and TypeScript.
-- MongoDB database integration.
-- Authentication and authorization.
+- Python backend development.
+- FastAPI REST API development.
+- React.js and TypeScript frontend development.
+- MongoDB Atlas database integration.
+- JWT authentication and authorization.
 - CRUD operations.
-- AI-assisted application features.
+- Google Gemini AI integration.
+- AI-assisted content generation.
+- Property recommendation functionality.
 - Full-stack application architecture.
 
-**The goal is to build a functional, secure, responsive, and AI-assisted rental management application.**
+RentSpace demonstrates how AI capabilities can be integrated into a practical business application to improve user experience and simplify rental property management.
 
 ---
 
-**Project:** Apartment Rental Management Platform  
-**Frontend:** React + TypeScript + Vite + Tailwind CSS  
-**Backend:** Python + FastAPI  
-**Database:** MongoDB Atlas  
+## Project Information
+
+**Project:** RentSpace – AI-Powered Apartment Rental Management Platform
+
+**Frontend:** React.js + TypeScript + Vite + Tailwind CSS
+
+**Backend:** Python + FastAPI
+
+**Database:** MongoDB Atlas
+
+**AI Integration:** Google Gemini API
+
+**Version Control:** Git + GitHub
+
 **Development Environment:** Visual Studio Code + PowerShell
+
+**GitHub Repository:**
+
+https://github.com/sankeraswin579-crypto/Apartment_rental_platform
